@@ -136,7 +136,15 @@ a.btn-mp:hover{background:#FFF6E2;color:#14100A}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pack{position:relative;display:flex;flex-direction:column;gap:14px;padding:34px 28px 28px;border-radius:22px;border:1px solid var(--line);background:rgba(245,234,211,.03)}
 .pack.best{border-color:var(--gold);background:rgba(221,169,75,.07)}
-.pack .tag{position:absolute;top:-13px;left:28px;padding:5px 12px;border-radius:999px;background:var(--oro);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pack .tag{position:static;align-self:flex-start;margin:-8px 0 4px;padding:5px 12px;border-radius:999px;background:var(--oro);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pack{overflow:hidden;isolation:isolate}
+.pack::before,.pack::after{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 30%;pointer-events:none}
+.pack.puro::before{background-image:linear-gradient(180deg,rgba(18,14,9,.5),rgba(18,14,9,.93) 52%),url(img/05b3025f.jpg)}
+.pack.osha::before{background-image:linear-gradient(180deg,rgba(9,33,28,.45),rgba(9,33,28,.93) 52%),url(img/b38930c5.jpg)}
+.pack.mix::before{background-image:linear-gradient(180deg,rgba(18,14,9,.45),rgba(18,14,9,.94) 50%),url(img/05b3025f.jpg);background-position:center 30%}
+.pack.mix::after{background-image:linear-gradient(180deg,rgba(9,33,28,.4),rgba(9,33,28,.94) 50%),url(img/b38930c5.jpg);background-position:center 30%;-webkit-mask-image:linear-gradient(105deg,transparent 44%,rgba(0,0,0,.5) 52%,#000 60%);mask-image:linear-gradient(105deg,transparent 44%,rgba(0,0,0,.5) 52%,#000 60%)}
+.pack.best{background:transparent}
+.pack .tag{z-index:1}
 .pack h3{color:var(--gold-2)}
 .pack p{font-size:15px;color:var(--muted)}
 .pack .price{margin-top:4px;font-size:32px;color:var(--gold-2)}
@@ -359,7 +367,7 @@ a.btn-mp:hover{background:#FFF6E2;color:#14100A}
       <p class="lead">Envío gratis a todo México a partir de 2 frascos. Tu pedido llega en 3 a 14 días, máximo dos semanas. Paga con tarjeta de crédito o débito, en efectivo o a meses.</p>
     </div>
     <div class="packs">
-      <article class="pack best">
+      <article class="pack best mix">
         <span class="tag">El más pedido</span>
         <h3>Las dos fórmulas</h3>
         <p>1 chilcoague puro y 1 chilcoague con osha, de 30 ml cada uno.</p>
@@ -367,14 +375,14 @@ a.btn-mp:hover{background:#FFF6E2;color:#14100A}
         <p class="free">Envío gratis a todo México</p>
         <a class="btn btn-mp" href="https://mpago.la/1CGwQFC">Pagar con Mercado Pago</a>
       </article>
-      <article class="pack">
+      <article class="pack puro">
         <h3>2 chilcoague puro</h3>
         <p>Dos frascos de 30 ml de la fórmula más intensa.</p>
         <p class="price">$720<small>MXN</small></p>
         <p class="free">Envío gratis a todo México</p>
         <a class="btn btn-mp" href="https://mpago.la/1bFgvFt">Pagar con Mercado Pago</a>
       </article>
-      <article class="pack">
+      <article class="pack osha">
         <h3>2 chilcoague con osha</h3>
         <p>Dos frascos de 30 ml de la fórmula suave.</p>
         <p class="price">$720<small>MXN</small></p>
